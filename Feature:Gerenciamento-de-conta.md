@@ -1,4 +1,4 @@
-## Feature: Password Reset
+## Feature: Gerenciamento de conta
 
 **Descrição:**  
 Essa feature é responsável por permitir ao usuário logar, registrar e redefinir sua senha através de seu email cadastrado.
