@@ -133,7 +133,7 @@ scenario 'Tentar redefinir a senha de outro usuário' do
   expect(user2.reload.Senha).not_to eq('654321') # Verifica que a senha do outro usuário não foi alterada
 end
 ```
-# 7 cenários em Rspec foram utilizado para garantir a funcionalidade correta do registro de usuário, porém ainda está em manutenção:
+# 5 cenários em Rspec foram utilizado para garantir a funcionalidade correta do registro de usuário, porém ainda está em manutenção:
 
   ## Cenário 1: Visitar a página de registro
 ```ruby
@@ -188,6 +188,7 @@ end
 ```
 
  ## Cenário 5: Tentar confirmar o registro com um token inválido
+
 ```ruby
   scenario 'Tentar confirmar o registro com um token inválido' do
     invalid_token = 'token_invalido'
@@ -195,44 +196,6 @@ end
 
     expect(page).to have_content('Link inválido ou expirado.')
   end
-```
-
-  ## Cenário 6: Tentar confirmar o registro sem preencher os campos obrigatórios
-```ruby
-  scenario 'Tentar confirmar o registro sem preencher os campos obrigatórios' do
-    token = SecureRandom.hex(20)
-    user.update(confirmation_token: token) # Simula um token de confirmação
-
-    visit edit_register_path(token)
-
-    fill_in 'Nome', with: ''
-    fill_in 'Matrícula', with: ''
-    fill_in 'Senha', with: ''
-    fill_in 'Confirmar Senha', with: ''
-    click_button 'Confirmar Cadastro'
-
-    expect(page).to have_content('Erro ao salvar. Verifique os dados.')
-  end
-```
-
-  ## Cenário 7: Token é destruído após a confirmação do registro
-```ruby
-  scenario 'Token é destruído após a confirmação do registro' do
-    token = SecureRandom.hex(20)
-    user.update(confirmation_token: token) # Simula um token de confirmação
-
-    visit edit_register_path(token)
-
-    fill_in 'Nome', with: 'João Silva'
-    fill_in 'Matrícula', with: '123456'
-    fill_in 'Senha', with: '123456'
-    fill_in 'Confirmar Senha', with: '123456'
-    click_button 'Confirmar Cadastro'
-
-    expect(page).to have_content('Cadastro concluído com sucesso!')
-    expect(user.reload.confirmation_token).to be_nil # Verifica se o token foi limpo
-  end
-end
 ```
 # 4 cenários em Rspec foram utilizado para garantir a funcionalidade correta do login de usuário, sendo eles:
 
